@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Bếp Nhà — Gọi món tại bàn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Bếp Nhà, về thực đơn">
+      <span class="brand-mark">B<span>·</span>N</span>
+      <span class="brand-copy"><strong>BẾP NHÀ</strong><small>Vietnamese kitchen</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <button class="nav-link active" data-view="menu-view">Thực đơn</button>
+      <button class="nav-link" data-view="staff-view" id="staff-nav">Khu vực nhân viên</button>
+    </nav>
+    <div class="top-actions">
+      <span class="table-pill"><span class="live-dot"></span><span id="table-label">Bàn 1</span></span>
+      <button class="icon-button track-shortcut" id="track-open" aria-label="Theo dõi đơn hàng" title="Theo dõi đơn hàng">◷</button>
+      <button class="cart-button" id="cart-open"><span>Giỏ hàng</span><span class="cart-count" id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main id="menu-view" class="page-view">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span></span> BỮA CƠM NHÀ, VỊ THẬT THÀ</span>
+        <h1>Món ngon làm<br><em>bằng cả tấm lòng.</em></h1>
+        <p>Chọn món bạn yêu thích. Bếp sẽ chuẩn bị thật nóng hổi và mang đến tận bàn.</p>
+        <a class="hero-link" href="#menu">Khám phá thực đơn <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Minh họa tô phở Việt Nam">
+        <div class="sun-disc"></div><div class="leaf leaf-one">✳</div><div class="leaf leaf-two">✳</div>
+        <div class="bowl"><div class="bowl-top"><span>🍜</span></div><div class="bowl-base"></div></div>
+        <span class="art-caption">Tươi mỗi ngày <b>·</b> Nấu tại bếp</span>
+        <span class="art-stamp">TỪ 2018</span>
+      </div>
+      <div class="hero-index">01 <span>—</span> 03</div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading">
+        <div><span class="eyebrow">CHỌN MÓN YÊU THÍCH</span><h2>Thực đơn hôm nay</h2></div>
+        <p>Nguyên liệu tươi, chế biến khi gọi món.</p>
+      </div>
+      <div class="category-tabs" id="category-tabs" aria-label="Danh mục món ăn"></div>
+      <div class="menu-grid" id="menu-grid"><div class="loading-state">Đang mở thực đơn<span class="loading-dots">...</span></div></div>
+    </section>
+
+    <section class="track-banner">
+      <div class="track-icon">↗</div>
+      <div><span class="eyebrow">ĐANG CHỜ MÓN?</span><h3>Theo dõi đơn hàng của bạn</h3><p>Nhập mã trên hóa đơn để biết món đang được chuẩn bị đến đâu.</p></div>
+      <button class="button button-light" id="track-open-banner">Tra cứu đơn <span>→</span></button>
+    </section>
+    <section class="qr-note">
+      <div class="qr-mini">▦</div>
+      <p><strong>Đang dùng tại bàn?</strong> Quét mã QR của bàn để mở thực đơn và gọi món ngay trên điện thoại.</p>
+      <span class="qr-table" id="qr-table-copy">BÀN 01</span>
+      <button class="text-button" id="show-qr">Tạo mã QR bàn →</button>
+    </section>
+    <section class="qr-panel hidden" id="qr-panel"><img id="table-qr" alt="Mã QR mở thực đơn theo số bàn"><div><span class="eyebrow">MÃ QR GỌI MÓN</span><h3 id="qr-panel-title">Bàn 1</h3><p>In mã này và đặt trên bàn để khách quét, xem thực đơn và gửi order.</p><a class="text-button" id="download-qr" download="ma-qr-ban-1.png">Tải ảnh PNG ↓</a></div></section>
+  </main>
+
+  <main id="staff-view" class="page-view staff-page hidden">
+    <section class="staff-heading">
+      <div><span class="eyebrow">BẾP NHÀ · VẬN HÀNH</span><h1>Khu vực nhân viên</h1><p>Tiếp nhận đơn và phối hợp phục vụ theo thời gian thực.</p></div>
+      <button class="button button-outline hidden" id="logout-button">Đăng xuất</button>
+    </section>
+    <div id="staff-login-prompt" class="login-prompt">
+      <div class="prompt-art">✦</div><div><h2>Chào mừng trở lại</h2><p>Đăng nhập để xem danh sách đơn hàng theo vai trò của bạn.</p></div>
+      <button class="button button-dark" id="login-open">Đăng nhập <span>→</span></button>
+    </div>
+    <div id="staff-dashboard" class="hidden">
+      <div class="dashboard-toolbar"><div><span class="eyebrow" id="role-label">ĐƠN HÀNG</span><h2 id="dashboard-title">Đơn hàng mới</h2></div><button class="button button-outline" id="refresh-orders">↻ Làm mới</button></div>
+      <section id="table-map-section" class="dashboard-section hidden">
+        <div class="dashboard-section-heading"><div><span class="eyebrow">SƠ ĐỒ BÀN</span><h2>Bàn trong nhà hàng</h2></div><button class="button button-dark" id="staff-create-order">＋ Tạo order hộ khách</button></div>
+        <div class="table-map" id="table-map"></div>
+      </section>
+      <div class="order-grid" id="staff-orders"></div>
+      <section id="manager-tools" class="dashboard-section hidden">
+        <div class="dashboard-section-heading"><div><span class="eyebrow">QUẢN LÝ</span><h2>Thực đơn và doanh thu</h2></div></div>
+        <div class="manager-tabs"><button class="manager-tab active" data-manager-tab="menu">Quản lý thực đơn</button><button class="manager-tab" data-manager-tab="revenue">Báo cáo doanh thu</button></div>
+        <div id="manager-menu-panel" class="manager-panel">
+          <form id="menu-item-form" class="menu-item-form">
+            <input id="menu-edit-id" type="hidden">
+            <label><span>Tên món</span><input class="text-field" id="menu-item-name" maxlength="120" required></label>
+            <label><span>Mô tả</span><input class="text-field" id="menu-item-description" maxlength="500"></label>
+            <label><span>Giá (₫)</span><input class="text-field" id="menu-item-price" type="number" min="1" step="1" required></label>
+            <label><span>Danh mục</span><select class="text-field" id="menu-item-category" required></select></label>
+            <label class="wide-field"><span>Đường dẫn ảnh (không bắt buộc)</span><input class="text-field" id="menu-item-image" maxlength="500"></label>
+            <div class="form-actions"><button class="button button-dark" id="menu-save-button">Thêm món</button><button class="button button-outline hidden" type="button" id="menu-cancel-edit">Hủy sửa</button></div>
+          </form>
+          <div id="management-menu-list" class="management-menu-list"></div>
+        </div>
+        <div id="manager-revenue-panel" class="manager-panel hidden">
+          <form id="revenue-form" class="revenue-form"><label>Từ ngày<input class="text-field" id="revenue-from" type="date" required></label><label>Đến ngày<input class="text-field" id="revenue-to" type="date" required></label><button class="button button-dark">Xem báo cáo</button></form>
+          <div id="revenue-report"></div>
+        </div>
+      </section>
+    </div>
+    <div class="staff-footnote"><span>●</span> Trạng thái đơn được đồng bộ trực tiếp với khách hàng.</div>
+  </main>
+
+  <footer class="footer"><a class="brand" href="/"><span class="brand-mark">B<span>·</span>N</span><span class="brand-copy"><strong>BẾP NHÀ</strong><small>Vietnamese kitchen</small></span></a><span>© 2026 Bếp Nhà. Nấu bằng sự tử tế.</span><span>Gọi món thật dễ dàng <b>♡</b></span></footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Giỏ hàng" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow">GỌI MÓN TẠI BÀN</span><h2>Giỏ hàng <span id="drawer-count">(0)</span></h2></div><button class="close-button" data-close="cart" aria-label="Đóng">×</button></div>
+    <label class="field-label" for="table-number">Bàn số</label><input class="text-field table-input" id="table-number" type="number" min="1" max="200" value="1">
+    <div id="cart-lines" class="cart-lines"></div>
+    <div id="cart-empty" class="cart-empty"><span>🥢</span><p>Chưa có món nào.<br>Chọn món ngon từ thực đơn nhé!</p><button class="text-button" data-close="cart">Xem thực đơn →</button></div>
+    <div class="cart-bottom" id="cart-bottom">
+      <label class="field-label" for="customer-name">Tên gọi (không bắt buộc)</label><input class="text-field" id="customer-name" maxlength="100" placeholder="Ví dụ: Quân">
+      <div class="total-line"><span>Tạm tính</span><strong id="cart-total">0 ₫</strong></div>
+      <button class="button button-dark checkout-button" id="place-order">Gửi order <span>→</span></button>
+      <small class="secure-note">Bạn sẽ nhận được mã để theo dõi đơn hàng.</small>
+    </div>
+  </aside>
+
+  <dialog class="modal" id="track-modal">
+    <button class="close-button modal-close" data-close="track" aria-label="Đóng">×</button>
+    <span class="eyebrow">THEO DÕI ĐƠN HÀNG</span><h2>Đơn của bạn đang ở đâu?</h2>
+    <p class="modal-intro">Nhập mã theo dõi được cấp sau khi gửi order.</p>
+    <form id="track-form" class="inline-form"><input class="text-field" id="tracking-code" maxlength="12" placeholder="VD: A7BC92DF" required><button class="button button-dark">Tra cứu</button></form>
+    <div id="tracking-result" class="tracking-result"></div>
+  </dialog>
+
+  <dialog class="modal login-modal" id="login-modal">
+    <button class="close-button modal-close" data-close="login" aria-label="Đóng">×</button>
+    <span class="eyebrow">KHU VỰC NỘI BỘ</span><h2>Đăng nhập</h2><p class="modal-intro">Dành cho nhân viên phục vụ, nhân viên bếp và quản lý.</p>
+    <form id="login-form" class="login-form">
+      <label class="field-label" for="username">Tên đăng nhập</label><input class="text-field" id="username" autocomplete="username" required>
+      <label class="field-label" for="password">Mật khẩu</label><input class="text-field" id="password" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="form-error"></p><button class="button button-dark full-button">Đăng nhập <span>→</span></button>
+    </form>
+  </dialog>
+  <dialog class="modal invoice-modal" id="invoice-modal">
+    <button class="close-button modal-close" data-close="invoice" aria-label="Đóng">×</button>
+    <span class="eyebrow">HÓA ĐƠN NHÀ HÀNG</span><h2>Chi tiết hóa đơn</h2>
+    <div id="invoice-content"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
